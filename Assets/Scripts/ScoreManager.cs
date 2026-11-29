@@ -127,6 +127,7 @@ public void AddFishCombo(FishAI.FishRarity rarity)
     public void DeductTrashScore()
     {
         currentScore -= 100;
+        ResetCombo();
 
         Debug.Log("Trash caught! -$100" +
                   " | Current Score: $" + currentScore);
@@ -136,19 +137,8 @@ public void AddFishCombo(FishAI.FishRarity rarity)
     public void ResetScore()
     {
         currentScore = 0;
+        ResetCombo();
 
         Debug.Log("New attempt! Score reset to $0.");
     }
-
-    // // Start is called once before the first execution of Update after the MonoBehaviour is created
-    // void Start()
-    // {
-        
-    // }
-
-    // // Update is called once per frame
-    // void Update()
-    // {
-        
-    // }
 }
