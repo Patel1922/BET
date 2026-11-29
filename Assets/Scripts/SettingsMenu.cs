@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// switches between panels, handles the volume and brightness sliders, and the Exit button that returns to the previous screen
+// settings screen handles the volume and brightness sliders, and the Exit button that returns to the previous screen
 public class SettingsMenu : MonoBehaviour
 {
     [Header("Panels (element 0 = the main Settings menu)")]
@@ -12,22 +12,25 @@ public class SettingsMenu : MonoBehaviour
     public Slider musicSlider;
     public Slider sfxSlider;
     public Slider brightnessSlider;
+    public Slider catchBarSlider;
 
     [Header("Optional labels, e.g. '80%'")]
     public Text musicText;
     public Text sfxText;
     public Text brightnessText;
+    public Text catchBarText;
 
     [Header("Which panel number is which (matches the Panels list)")]
     public int volumePanelIndex = 1;
     public int brightnessPanelIndex = 2;
+    public int controlsPanelIndex = 3;
 
     [Header("Used if Settings was opened directly")]
     public string fallbackScene = "MainMenu";
 
     private int currentPanel = 0;
-    private bool ready = false; 
-    private float savedMusic, savedSfx, savedBrightness;
+    private bool ready = false; // ignore slider events while the screen is still setting up
+    private float savedMusic, savedSfx, savedBrightness, savedCatchBar;
 
     private void Start()
     {
@@ -52,6 +55,13 @@ public class SettingsMenu : MonoBehaviour
             brightnessSlider.SetValueWithoutNotify(GameSettings.Brightness);
         }
 
+        if (catchBarSlider != null)
+        {
+            catchBarSlider.minValue = 0.75f;
+            catchBarSlider.maxValue = 1.5f;
+            catchBarSlider.SetValueWithoutNotify(GameSettings.CatchBarScale);
+        }
+
         UpdateLabels();
         ShowPanel(0);
         ready = true;
@@ -64,6 +74,7 @@ public class SettingsMenu : MonoBehaviour
         savedMusic = GameSettings.MusicVolume;
         savedSfx = GameSettings.SfxVolume;
         savedBrightness = GameSettings.Brightness;
+        savedCatchBar = GameSettings.CatchBarScale;
 
         for (int i = 0; i < panels.Length; i++)
         {
@@ -74,7 +85,7 @@ public class SettingsMenu : MonoBehaviour
         }
     }
 
-    // Music slider -> On Value Changed -> SettingsMenu.SetMusicVolume
+    // music slider -> On Value Changed -> SettingsMenu.SetMusicVolume
     public void SetMusicVolume(float value)
     {
         if (!ready) return;
@@ -91,6 +102,14 @@ public class SettingsMenu : MonoBehaviour
     }
 
     // Brightness slider -> On Value Changed -> SettingsMenu.SetBrightness
+    // Catch bar size slider -> On Value Changed -> SettingsMenu.SetCatchBarSize
+    public void SetCatchBarSize(float value)
+    {
+        if (!ready) return;
+        GameSettings.CatchBarScale = value;
+        UpdateLabels();
+    }
+
     public void SetBrightness(float value)
     {
         if (!ready) return;
@@ -99,7 +118,7 @@ public class SettingsMenu : MonoBehaviour
         UpdateLabels();
     }
 
-    // RESET button on a panel: put this panel's settings back to the default
+    // RESET button on a panel: put this panel's settings back to the default (volume 50%, brightness 100%)
     public void ResetPanel()
     {
         if (currentPanel == volumePanelIndex)
@@ -110,6 +129,10 @@ public class SettingsMenu : MonoBehaviour
         else if (currentPanel == brightnessPanelIndex)
         {
             GameSettings.Brightness = 1f;
+        }
+        else if (currentPanel == controlsPanelIndex)
+        {
+            GameSettings.CatchBarScale = 1f;
         }
 
         RefreshAll();
@@ -127,6 +150,10 @@ public class SettingsMenu : MonoBehaviour
         {
             GameSettings.Brightness = savedBrightness;
         }
+        else if (currentPanel == controlsPanelIndex)
+        {
+            GameSettings.CatchBarScale = savedCatchBar;
+        }
 
         RefreshAll();
     }
@@ -138,7 +165,7 @@ public class SettingsMenu : MonoBehaviour
         ShowPanel(0);
     }
 
-    // Make sure nothing is lost if the screen closes or the game stops
+    // make sure nothing is lost if the screen closes or the game stops
     private void OnDestroy()
     {
         GameSettings.Save();
@@ -159,6 +186,7 @@ public class SettingsMenu : MonoBehaviour
         if (musicSlider != null) musicSlider.SetValueWithoutNotify(GameSettings.MusicVolume);
         if (sfxSlider != null) sfxSlider.SetValueWithoutNotify(GameSettings.SfxVolume);
         if (brightnessSlider != null) brightnessSlider.SetValueWithoutNotify(GameSettings.Brightness);
+        if (catchBarSlider != null) catchBarSlider.SetValueWithoutNotify(GameSettings.CatchBarScale);
 
         ScreenDimmer.Refresh();
         UpdateLabels();
@@ -188,6 +216,11 @@ public class SettingsMenu : MonoBehaviour
         if (sfxText != null)
         {
             sfxText.text = Mathf.RoundToInt(GameSettings.SfxVolume * 100f) + "%";
+        }
+
+        if (catchBarText != null)
+        {
+            catchBarText.text = Mathf.RoundToInt(GameSettings.CatchBarScale * 100f) + "%";
         }
 
         if (brightnessText != null)

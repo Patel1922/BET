@@ -7,21 +7,26 @@ public enum GameDifficulty
     Hard = 2
 }
 
-// Stores the player's settings and are remembered the next time the game opens.
+// Stores the player's settings
 public static class GameSettings
 {
     public const GameDifficulty DefaultDifficulty = GameDifficulty.Medium;
 
+    // volume the game starts with, and what the Reset button goes back to (0.5 = 50%)
     public const float DefaultMusicVolume = 0.5f;
     public const float DefaultSfxVolume = 0.5f;
 
     private const string DifficultyKey = "Difficulty";
     private const string MusicKey = "MusicVolume";
     private const string SfxKey = "SfxVolume";
+    private const string CatchBarKey = "CatchBarScale";
     private const string BrightnessKey = "Brightness";
 
     // The scene the player was in when they opened Settings
     public static string PreviousScene = "";
+
+    // A small blurry picture of that scene, shown behind the Settings menu.
+    public static RenderTexture PreviousScreenshot;
 
     public static GameDifficulty Difficulty
     {
@@ -39,15 +44,22 @@ public static class GameSettings
     // 0 = silent, 1 = full volume
     public static float MusicVolume
     {
-        get { return PlayerPrefs.GetFloat(MusicKey, 1f); }
+        get { return PlayerPrefs.GetFloat(MusicKey, DefaultMusicVolume); }
         set { PlayerPrefs.SetFloat(MusicKey, Mathf.Clamp01(value)); }
     }
 
     // Sound effects
     public static float SfxVolume
     {
-        get { return PlayerPrefs.GetFloat(SfxKey, 1f); }
+        get { return PlayerPrefs.GetFloat(SfxKey, DefaultSfxVolume); }
         set { PlayerPrefs.SetFloat(SfxKey, Mathf.Clamp01(value)); }
+    }
+
+    // How big the catch bar is drawn:
+    public static float CatchBarScale
+    {
+        get { return PlayerPrefs.GetFloat(CatchBarKey, 1f); }
+        set { PlayerPrefs.SetFloat(CatchBarKey, Mathf.Clamp(value, 0.75f, 1.5f)); }
     }
 
     // 0.2 = darkest, 1 = normal. The screen is never fully black.
