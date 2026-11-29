@@ -8,6 +8,7 @@ public class Level1FishCatch : MonoBehaviour
     [Header("Scene References")]
     public Level1CastingDemo casting;
     public FishSpawner spawner;
+    public ScoreManager scoreManager;
 
     [Header("Canvas Buttons")]
     public Button hookButton;
@@ -47,6 +48,9 @@ public class Level1FishCatch : MonoBehaviour
         if (spawner == null)
             spawner = FindAnyObjectByType<FishSpawner>();
 
+        if (scoreManager == null)
+            scoreManager = FindAnyObjectByType<ScoreManager>();
+
         // The HOOK and HOLD REEL buttons are only needed without the catch bar.
         bool missingButtons =
             catchBar == null &&
@@ -54,10 +58,11 @@ public class Level1FishCatch : MonoBehaviour
 
         if (casting == null ||
             spawner == null ||
+            scoreManager == null ||
             missingButtons)
         {
             Debug.LogError(
-                "Level1FishCatch: Assign Casting and Spawner, plus either " +
+                "Level1FishCatch: Assign Casting and Spawner, and ScoreManager plus either " +
                 "the Catch Bar or the Hook Button and Hold Reel Button."
             );
 
@@ -316,6 +321,8 @@ public class Level1FishCatch : MonoBehaviour
         totalCaught++;
         testCoins += reward;
 
+        scoreManager.AddFishCombo(fish.Rarity);
+
         spawner.RemoveCaughtFish(fish);
 
         ResetEncounter();
@@ -383,6 +390,8 @@ public class Level1FishCatch : MonoBehaviour
 
             totalCaught++;
             testCoins += reward;
+
+            scoreManager.AddFishCombo(fish.Rarity);
 
             spawner.RemoveCaughtFish(fish);
 
