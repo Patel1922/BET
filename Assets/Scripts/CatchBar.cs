@@ -4,7 +4,6 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Same names as the fish rarities in FishAI.
 public enum CatchRarity
 {
     Basic = 0,
@@ -12,25 +11,18 @@ public enum CatchRarity
     Elite = 2
 }
 
-// Fishing mini-game: a fish moves up and down inside a bar at a steady speed.
-// The player taps the screen while the fish is inside the zone to land a hit.
-// Rarer fish need more hits.
-//
-// Speed = Fish Speed x level bonus x difficulty multiplier.
-// Put this script on a full-screen Panel (the panel catches the taps).
-// Bar, Zone and Fish must be UI objects anchored to the CENTER.
 public class CatchBar : MonoBehaviour, IPointerDownHandler
 {
     [Header("Drag these in from the Hierarchy")]
     public RectTransform bar;
     public RectTransform zone;
     public RectTransform fish;
-    public Text statusText;                  // optional
+    public Text statusText;
 
     [Header("Speed")]
-    public float fishSpeed = 400f;           // UI units per second on Level 1, Medium
+    public float fishSpeed = 400f;          
     public float levelSpeedIncrease = 0f;    // extra speed per level (0 = off, 0.25 = +25% per level)
-    public int level = 1;                    // used when the scene name has no number
+    public int level = 1;                   
     public bool useSceneNameForLevel = true; // "Level2" scene -> level 2
 
     [Header("Difficulty multipliers (chosen in Settings)")]
@@ -133,6 +125,12 @@ public class CatchBar : MonoBehaviour, IPointerDownHandler
             );
         }
 
+        // Player's "catch bar size" setting (Controls screen). Only changes how big it is drawn.
+        if (bar != null)
+        {
+            bar.localScale = Vector3.one * GameSettings.CatchBarScale;
+        }
+
         Debug.Log(
             "CatchBar: level " + currentLevel + ", " + difficulty + ", " + rarity +
             " fish (" + hitsNeeded + " hits), speed " + currentSpeed.ToString("0") +
@@ -147,7 +145,7 @@ public class CatchBar : MonoBehaviour, IPointerDownHandler
 
         SetText(
             "Level " + currentLevel + " - " + difficulty + "\n" +
-            rarity + " fish: tap in the zone " + hitsNeeded + (hitsNeeded == 1 ? " time!" : " times!")
+            rarity + " fish -" + " Hits needed: " + hitsNeeded
         );
     }
 
