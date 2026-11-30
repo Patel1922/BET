@@ -74,6 +74,7 @@ Material:
     - _WaterFoamSpeed: 0.01
     - _WaveIntensity: 0.03
     - _WavesSpeed: 83.5
+    - _XRMotionVectorsPass: 1
     m_Colors:
     - _FoamColor: {r: 1, g: 1, b: 1, a: 1}
     - _ShoreFoamColor: {r: 1, g: 1, b: 1, a: 1}
