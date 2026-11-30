@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 36894821}
   - component: {fileID: 36894820}
   m_Layer: 5
-  m_Name: Text (Legacy)
+  m_Name: CurrentEarnings
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
