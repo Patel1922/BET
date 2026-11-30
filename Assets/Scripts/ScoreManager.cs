@@ -168,11 +168,19 @@ public void AddFishCombo(FishAI.FishRarity rarity)
     {
         if (levelTimer != null && levelTimer.LevelEnded)
             return;
+
+        // Check whether an active combo existed BEFORE resetting it
+        bool hadActiveCombo = comboCount >= 2;
+
         currentScore -= 100;
         UpdateScoreDisplay();
+
         ResetCombo();
+
         if (comboText != null)
-            comboText.text = "COMBO BROKEN!";
+        {
+            comboText.text = hadActiveCombo ? "COMBO BROKEN!" : "";
+        }
 
         Debug.Log("Trash caught! -$100" +
                   " | Current Score: $" + currentScore);
