@@ -61,6 +61,11 @@ public class MusicPlayer : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        if (mode == LoadSceneMode.Additive)
+        {
+            return;
+        }
+        
         UpdateMusicForScene(scene.name);
     }
 
