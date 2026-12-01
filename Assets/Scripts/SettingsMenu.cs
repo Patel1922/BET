@@ -62,7 +62,7 @@ public class SettingsMenu : MonoBehaviour
 
         if (catchBarSlider != null)
         {
-            catchBarSlider.minValue = 1f;
+            catchBarSlider.minValue = 0.75f;
             catchBarSlider.maxValue = 1.5f;
             catchBarSlider.SetValueWithoutNotify(GameSettings.CatchBarScale);
         }

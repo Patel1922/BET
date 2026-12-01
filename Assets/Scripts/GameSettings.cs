@@ -58,11 +58,11 @@ public static class GameSettings
         set { PlayerPrefs.SetFloat(SfxKey, Mathf.Clamp01(value)); }
     }
 
-    // How big the catch bar is drawn
+    // how big the catch bar is
     public static float CatchBarScale
     {
         get { return PlayerPrefs.GetFloat(CatchBarKey, 1f); }
-        set { PlayerPrefs.SetFloat(CatchBarKey, Mathf.Clamp(value, 1f, 1.5f)); }
+        set { PlayerPrefs.SetFloat(CatchBarKey, Mathf.Clamp(value, 0.75f, 1.5f)); }
     }
 
     // 0.2 = darkest, 1 = normal. The screen is never fully black.

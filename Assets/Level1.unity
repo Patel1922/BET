@@ -876,7 +876,7 @@ Transform:
   m_GameObject: {fileID: 426206205}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.59, y: 2.05, z: 0}
+  m_LocalPosition: {x: -5.59, y: 1.6, z: 0}
   m_LocalScale: {x: 0.27, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -1966,6 +1966,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 550421330621370743, guid: c3a7f500c0e6f6b4cb2d56020891c631, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 7179924440635808801, guid: 2edb35d80673ae14bb0cafed3484bf97, type: 3}
+    - target: {fileID: 550421330621370743, guid: c3a7f500c0e6f6b4cb2d56020891c631, type: 3}
+      propertyPath: m_Color.a
+      value: 0.8627451
+      objectReference: {fileID: 0}
+    - target: {fileID: 550421330621370743, guid: c3a7f500c0e6f6b4cb2d56020891c631, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 550421330621370743, guid: c3a7f500c0e6f6b4cb2d56020891c631, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 550421330621370743, guid: c3a7f500c0e6f6b4cb2d56020891c631, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 550421330621370743, guid: c3a7f500c0e6f6b4cb2d56020891c631, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 999496133580819811, guid: c3a7f500c0e6f6b4cb2d56020891c631, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 999496133580819811, guid: c3a7f500c0e6f6b4cb2d56020891c631, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1095840591838190179, guid: c3a7f500c0e6f6b4cb2d56020891c631, type: 3}
       propertyPath: onCaught.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -1997,6 +2029,10 @@ PrefabInstance:
     - target: {fileID: 5075624264722972398, guid: c3a7f500c0e6f6b4cb2d56020891c631, type: 3}
       propertyPath: m_Name
       value: CatchBarCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 5075624264722972398, guid: c3a7f500c0e6f6b4cb2d56020891c631, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5255536238874743194, guid: c3a7f500c0e6f6b4cb2d56020891c631, type: 3}
       propertyPath: m_Pivot.x
@@ -2104,11 +2140,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5731242267653860574, guid: c3a7f500c0e6f6b4cb2d56020891c631, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 67
+      value: -40
       objectReference: {fileID: 0}
     - target: {fileID: 5731242267653860574, guid: c3a7f500c0e6f6b4cb2d56020891c631, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: 30
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4133,7 +4169,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 845, y: 436}
+  m_AnchoredPosition: {x: 1000, y: 450}
   m_SizeDelta: {x: 27, y: 26}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2081341654
@@ -4212,7 +4248,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3675728329477958583, guid: 63f1a19e552787e4490b98f47ea13c02, type: 3}
+  m_Sprite: {fileID: 3238399122425527003, guid: 555de696f0bc3b443a310c8154a0b558, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
