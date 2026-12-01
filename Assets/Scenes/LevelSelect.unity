@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 36894819}
   - component: {fileID: 36894821}
   - component: {fileID: 36894820}
+  - component: {fileID: 36894822}
   m_Layer: 5
   m_Name: CurrentEarnings
   m_TagString: Untagged
@@ -151,11 +152,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 574470370}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -473, y: 382}
-  m_SizeDelta: {x: 782.2, y: 174.5}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: -40, y: -10}
+  m_SizeDelta: {x: 782.2, y: 179.90002}
+  m_Pivot: {x: 0, y: 1}
 --- !u!114 &36894820
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169,7 +170,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  m_Color: {r: 0.13207549, g: 0.1303311, b: 0.1303311, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -177,23 +178,19 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 5dd49b3eacc540408c98eee0de38e0f1, type: 3}
     m_FontSize: 45
-    m_FontStyle: 1
+    m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 0
     m_MaxSize: 45
-    m_Alignment: 0
+    m_Alignment: 1
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
-    m_LineSpacing: 1
-  m_Text: 'Treatment Fund:   xxx / 50,000
-
-    |---------------------                 |
-
-    72% of Goal Reached    '
+    m_LineSpacing: 1.3
+  m_Text: "Treatment Fund:   xxx / 50,000\n72% of Goal Reached   \n "
 --- !u!222 &36894821
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -202,6 +199,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 36894818}
   m_CullTransparentMesh: 1
+--- !u!114 &36894822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 36894818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfa255d9f0546244abd8437ae6b2f4d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TreatmentFund
 --- !u!1 &56357462
 GameObject:
   m_ObjectHideFlags: 0
@@ -238,7 +247,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.00024414062}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 2160}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!1 &132337983
@@ -459,7 +468,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1418027050}
         m_TargetAssemblyTypeName: SceneSwitcher, Assembly-CSharp
-        m_MethodName: Level1
+        m_MethodName: Level3
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -698,7 +707,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1418027050}
         m_TargetAssemblyTypeName: SceneSwitcher, Assembly-CSharp
-        m_MethodName: Level1
+        m_MethodName: Level2
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -780,11 +789,11 @@ RectTransform:
   - {fileID: 1562001372}
   m_Father: {fileID: 574470370}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 1080}
-  m_Pivot: {x: 0.5, y: 1}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &636806496
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -798,7 +807,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ScrollRect
   m_Content: {fileID: 56357463}
-  m_Horizontal: 1
+  m_Horizontal: 0
   m_Vertical: 1
   m_MovementType: 2
   m_Elasticity: 0.1
@@ -835,7 +844,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: d660678f21312a54eb35a9b3a6ca46d0, type: 3}
+  m_Sprite: {fileID: -2964121111700851241, guid: 9149d9f82dd95544cbadf228edeae614, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 0
@@ -968,7 +977,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -90, y: -67.4}
+  m_AnchoredPosition: {x: -90, y: -20}
   m_SizeDelta: {x: 27, y: 26}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &826055684
@@ -1047,7 +1056,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3675728329477958583, guid: 63f1a19e552787e4490b98f47ea13c02, type: 3}
+  m_Sprite: {fileID: 3238399122425527003, guid: 555de696f0bc3b443a310c8154a0b558, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1180,7 +1189,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -175, y: -67.4}
+  m_AnchoredPosition: {x: -175, y: -20}
   m_SizeDelta: {x: 34, y: 30}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &1339494527
@@ -1334,7 +1343,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2297585016996997058, guid: 85c28e34e1df62c43a00a2b67832d4cf, type: 3}
+  m_Sprite: {fileID: -2964121111700851241, guid: 9149d9f82dd95544cbadf228edeae614, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
