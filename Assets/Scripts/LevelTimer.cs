@@ -1,11 +1,15 @@
 
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class LevelTimer : MonoBehaviour
 {
     [Header("Timer Settings")]
     public float timeLimitMinutes = 25f;
+
+    [Header("Level Settings")]
+    public int levelNumber = 1;
 
     [Header("Timer Display")]
     public Text timerText;
@@ -63,8 +67,8 @@ public class LevelTimer : MonoBehaviour
 
             timerText.text = "TIMER: " + string.Format("{0:00}:{1:00}", minutes, seconds);
         }
-    }
-
+    }  
+    
     private void EndLevel(bool won)
     {
         levelEnded = true;
@@ -72,13 +76,24 @@ public class LevelTimer : MonoBehaviour
 
         OnLevelEnded?.Invoke(won);
 
+        WinnerUI.currentLevel = levelNumber;
+        Time.timeScale = 1f;
+
         if (won)
         {
+            TreatmentFund.RecordWin(
+                levelNumber,
+                scoreManager.currentScore
+            );
+
             Debug.Log("LEVEL COMPLETE! Target score reached.");
+            SceneManager.LoadScene("WinnerScreen");
         }
         else
         {
             Debug.Log("TIME'S UP! Level failed.");
+            SceneManager.LoadScene("LoserScreen");
         }
     }
+
 }

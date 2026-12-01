@@ -1,6 +1,6 @@
-
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 
 [RequireComponent(typeof(AudioSource))]
 public class MusicPlayer : MonoBehaviour
@@ -12,6 +12,7 @@ public class MusicPlayer : MonoBehaviour
     public float fullVolume = 1f;
 
     [Header("Fishing Scenes - River Ambience Only")]
+    [FormerlySerializedAs("quietScenes")]
     public string[] fishingScenes =
     {
         "Level1",
@@ -35,59 +36,86 @@ public class MusicPlayer : MonoBehaviour
 
         source = GetComponent<AudioSource>();
 
+        if (source == null)
+        {
+            source = gameObject.AddComponent<AudioSource>();
+        }
+
         source.clip = musicClip;
         source.loop = true;
         source.playOnAwake = false;
         source.spatialBlend = 0f;
         source.volume = fullVolume;
 
-        if (musicClip != null)
-            source.Play();
-        else
-            Debug.LogWarning("MusicPlayer: no Music Clip assigned.");
-
-        UpdateMusicForScene(SceneManager.GetActiveScene().name);
-    }
-
-    private void OnEnable()
-    {
         SceneManager.sceneLoaded += OnSceneLoaded;
+
+        if (musicClip != null)
+        {
+            UpdateMusicForScene(
+                SceneManager.GetActiveScene().name
+            );
+        }
+        else
+        {
+            Debug.LogWarning(
+                "MusicPlayer: no Music Clip assigned."
+            );
+        }
     }
 
-    private void OnDisable()
+    private void OnSceneLoaded(
+        Scene scene, LoadSceneMode mode)
     {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-    }
+        if (mode == LoadSceneMode.Additive)
+        {
+            return;
+        }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
         UpdateMusicForScene(scene.name);
     }
 
     private void UpdateMusicForScene(string sceneName)
     {
-        if (source == null)
+        if (source == null || musicClip == null)
+        {
             return;
+        }
 
         bool isFishingScene = false;
 
-        foreach (string fishingScene in fishingScenes)
+        if (fishingScenes != null)
         {
-            if (sceneName == fishingScene)
+            foreach (string fishingScene in fishingScenes)
             {
-                isFishingScene = true;
-                break;
+                if (sceneName == fishingScene)
+                {
+                    isFishingScene = true;
+                    break;
+                }
             }
         }
 
-        // Mute BGM while fishing, without restarting the track.
-        source.mute = isFishingScene;
+        if (isFishingScene)
+        {
+            source.Pause();
+        }
+        else if (!source.isPlaying)
+        {
+            source.UnPause();
 
-        Debug.Log(
-            "MusicPlayer: " + sceneName +
-            (isFishingScene
-                ? " - River ambience only"
-                : " - Background music enabled")
-        );
+            if (!source.isPlaying)
+            {
+                source.Play();
+            }
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (instance == this)
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            instance = null;
+        }
     }
 }

@@ -2,7 +2,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// It remembers which scene the player came from and takes a blurry snapshot of that screen to show behind the Settings menu
 public class SettingsNavigator : MonoBehaviour
 {
     public string settingsSceneName = "Settings";
@@ -16,24 +15,43 @@ public class SettingsNavigator : MonoBehaviour
             return;
         }
 
-        string current = SceneManager.GetActiveScene().name;
+        Scene current = SceneManager.GetActiveScene();
 
-        if (current == settingsSceneName)
+        if (current.name == settingsSceneName || SceneManager.GetSceneByName(settingsSceneName).isLoaded)
         {
-            SceneManager.LoadScene(settingsSceneName);
             return;
         }
 
-        GameSettings.PreviousScene = current;
-        StartCoroutine(CaptureThenOpen());
+        StartCoroutine(CaptureThenOpen(current.name));
     }
 
-    private IEnumerator CaptureThenOpen()
+    private IEnumerator CaptureThenOpen(string fromScene)
     {
         opening = true;
 
-        // The picture can only be taken once the frame has finished drawing
+        // the picture can only be taken once the frame has finished drawing
         yield return new WaitForEndOfFrame();
+
+        TakeBlurredSnapshot();
+
+        GameSettings.PreviousScene = fromScene;
+        GameSettings.OpenedOverScene = true;
+        GameSettings.TimeScaleBefore = Time.timeScale;
+
+        // freeze the game underneath while Settings is open
+        Time.timeScale = 0f;
+
+        SceneManager.LoadScene(settingsSceneName, LoadSceneMode.Additive);
+        opening = false;
+    }
+
+    private static void TakeBlurredSnapshot()
+    {
+        if (GameSettings.PreviousScreenshot != null)
+        {
+            GameSettings.PreviousScreenshot.Release();
+            GameSettings.PreviousScreenshot = null;
+        }
 
         Texture2D shot = null;
         try
@@ -45,32 +63,26 @@ public class SettingsNavigator : MonoBehaviour
             Debug.LogWarning("Settings background: could not take a screenshot. " + e.Message);
         }
 
-        if (GameSettings.PreviousScreenshot != null)
+        if (shot == null)
         {
-            GameSettings.PreviousScreenshot.Release();
-            GameSettings.PreviousScreenshot = null;
+            return;
         }
 
-        if (shot != null)
-        {
-            // Shrink it twice. A tiny picture stretched back up looks blurry.
-            int w = Mathf.Max(16, shot.width / 4);
-            int h = Mathf.Max(16, shot.height / 4);
-            RenderTexture middle = RenderTexture.GetTemporary(w, h, 0);
-            middle.filterMode = FilterMode.Bilinear;
-            Graphics.Blit(shot, middle);
+        // make background blurry
+        int w = Mathf.Max(16, shot.width / 4);
+        int h = Mathf.Max(16, shot.height / 4);
 
-            RenderTexture small = new RenderTexture(Mathf.Max(8, w / 4), Mathf.Max(8, h / 4), 0);
-            small.filterMode = FilterMode.Bilinear;
-            Graphics.Blit(middle, small);
+        RenderTexture middle = RenderTexture.GetTemporary(w, h, 0);
+        middle.filterMode = FilterMode.Bilinear;
+        Graphics.Blit(shot, middle);
 
-            RenderTexture.ReleaseTemporary(middle);
-            Destroy(shot);
+        RenderTexture small = new RenderTexture(Mathf.Max(8, w / 4), Mathf.Max(8, h / 4), 0);
+        small.filterMode = FilterMode.Bilinear;
+        Graphics.Blit(middle, small);
 
-            GameSettings.PreviousScreenshot = small;
-        }
+        RenderTexture.ReleaseTemporary(middle);
+        Destroy(shot);
 
-        opening = false;
-        SceneManager.LoadScene(settingsSceneName);
+        GameSettings.PreviousScreenshot = small;
     }
 }

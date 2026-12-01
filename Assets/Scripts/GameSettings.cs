@@ -7,7 +7,7 @@ public enum GameDifficulty
     Hard = 2
 }
 
-// Stores the player's settings
+// stores the player's settings
 public static class GameSettings
 {
     public const GameDifficulty DefaultDifficulty = GameDifficulty.Medium;
@@ -22,8 +22,11 @@ public static class GameSettings
     private const string CatchBarKey = "CatchBarScale";
     private const string BrightnessKey = "Brightness";
 
-    // The scene the player was in when they opened Settings
+    // the scene the player was in when they opened Settings
     public static string PreviousScene = "";
+
+    public static bool OpenedOverScene = false;
+    public static float TimeScaleBefore = 1f;
 
     // A small blurry picture of that scene, shown behind the Settings menu.
     public static RenderTexture PreviousScreenshot;
@@ -55,7 +58,7 @@ public static class GameSettings
         set { PlayerPrefs.SetFloat(SfxKey, Mathf.Clamp01(value)); }
     }
 
-    // How big the catch bar is drawn:
+    // how big the catch bar is
     public static float CatchBarScale
     {
         get { return PlayerPrefs.GetFloat(CatchBarKey, 1f); }
