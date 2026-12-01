@@ -3985,7 +3985,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc916b8b147cc664b96063aa0aaa3c08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
-  levelTarget: 150
+  levelTarget: 10000
   currentScore: 0
   scoreText: {fileID: 1646210238}
   comboText: {fileID: 772069215}
