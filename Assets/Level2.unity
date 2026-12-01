@@ -2044,7 +2044,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5defb3a6117a0284a9b047c5a3a5fdeb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelTimer
-  timeLimitMinutes: 0.1
+  timeLimitMinutes: 15
   levelNumber: 2
   timerText: {fileID: 632258490}
   scoreManager: {fileID: 1979932379}

@@ -785,7 +785,6 @@ RectTransform:
   - {fileID: 332857034}
   - {fileID: 772069214}
   - {fileID: 241714925}
-  - {fileID: 114815889}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2005,7 +2004,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5defb3a6117a0284a9b047c5a3a5fdeb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelTimer
-  timeLimitMinutes: 0.1
+  timeLimitMinutes: 15
   levelNumber: 1
   timerText: {fileID: 632258490}
   scoreManager: {fileID: 1979932379}

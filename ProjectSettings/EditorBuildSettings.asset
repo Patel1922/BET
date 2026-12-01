@@ -35,5 +35,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/WinnerScreen.unity
     guid: 1249f549c1290d5458e3931eb62e01b1
+  - enabled: 1
+    path: Assets/Scenes/LoserScreen.unity
+    guid: cb391cd9ff2049741abbf216f760f588
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
