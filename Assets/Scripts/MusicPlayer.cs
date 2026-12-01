@@ -1,15 +1,24 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 
+[RequireComponent(typeof(AudioSource))]
 public class MusicPlayer : MonoBehaviour
 {
+    [Header("Background Music")]
     public AudioClip musicClip;
 
     [Range(0f, 1f)]
     public float fullVolume = 1f;
 
-    [Tooltip("Scene names where this music should pause")]
-    public string[] quietScenes = new string[] { "Level1", "Level2", "Level3" };
+    [Header("Fishing Scenes - River Ambience Only")]
+    [FormerlySerializedAs("quietScenes")]
+    public string[] fishingScenes =
+    {
+        "Level1",
+        "Level2",
+        "Level3"
+    };
 
     private static MusicPlayer instance;
     private AudioSource source;
@@ -26,13 +35,14 @@ public class MusicPlayer : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         source = GetComponent<AudioSource>();
+
         if (source == null)
         {
             source = gameObject.AddComponent<AudioSource>();
         }
 
         source.clip = musicClip;
-        source.loop = true;        // looping sounds count as Music
+        source.loop = true;
         source.playOnAwake = false;
         source.spatialBlend = 0f;
         source.volume = fullVolume;
@@ -41,34 +51,51 @@ public class MusicPlayer : MonoBehaviour
 
         if (musicClip != null)
         {
-            if (!IsQuiet(SceneManager.GetActiveScene().name))
-            {
-                source.Play();
-            }
+            UpdateMusicForScene(
+                SceneManager.GetActiveScene().name
+            );
         }
         else
         {
-            Debug.LogWarning("MusicPlayer: no Music Clip assigned.");
+            Debug.LogWarning(
+                "MusicPlayer: no Music Clip assigned."
+            );
         }
     }
 
-    private void OnDestroy()
+    private void OnSceneLoaded(
+        Scene scene, LoadSceneMode mode)
     {
-        if (instance == this)
+        if (mode == LoadSceneMode.Additive)
         {
-            SceneManager.sceneLoaded -= OnSceneLoaded;
-            instance = null;
+            return;
         }
+
+        UpdateMusicForScene(scene.name);
     }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    private void UpdateMusicForScene(string sceneName)
     {
         if (source == null || musicClip == null)
         {
             return;
         }
 
-        if (IsQuiet(scene.name))
+        bool isFishingScene = false;
+
+        if (fishingScenes != null)
+        {
+            foreach (string fishingScene in fishingScenes)
+            {
+                if (sceneName == fishingScene)
+                {
+                    isFishingScene = true;
+                    break;
+                }
+            }
+        }
+
+        if (isFishingScene)
         {
             source.Pause();
         }
@@ -83,21 +110,12 @@ public class MusicPlayer : MonoBehaviour
         }
     }
 
-    private bool IsQuiet(string sceneName)
+    private void OnDestroy()
     {
-        if (quietScenes == null)
+        if (instance == this)
         {
-            return false;
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            instance = null;
         }
-
-        for (int i = 0; i < quietScenes.Length; i++)
-        {
-            if (quietScenes[i] == sceneName)
-            {
-                return true;
-            }
-        }
-
-        return false;
     }
 }

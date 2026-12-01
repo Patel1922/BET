@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// settings screen handles the volume and brightness sliders, and the Exit button that returns to the previous screen
+// runs the Settings screen
 public class SettingsMenu : MonoBehaviour
 {
     [Header("Panels (element 0 = the main Settings menu)")]
@@ -19,6 +19,11 @@ public class SettingsMenu : MonoBehaviour
     public Text sfxText;
     public Text brightnessText;
     public Text catchBarText;
+
+    [Header("Back to Level Select (only shown when Settings is opened from a level)")]
+    public GameObject levelSelectButton;
+    public GameObject confirmPanel;
+    public string levelSelectScene = "LevelSelect";
 
     [Header("Which panel number is which (matches the Panels list)")]
     public int volumePanelIndex = 1;
@@ -57,12 +62,24 @@ public class SettingsMenu : MonoBehaviour
 
         if (catchBarSlider != null)
         {
-            catchBarSlider.minValue = 0.75f;
+            catchBarSlider.minValue = 1f;
             catchBarSlider.maxValue = 1.5f;
             catchBarSlider.SetValueWithoutNotify(GameSettings.CatchBarScale);
         }
 
         UpdateLabels();
+        // Only offer "Level Select" when Settings was opened from inside a level
+        string from = GameSettings.PreviousScene;
+        bool fromLevel = GameSettings.OpenedOverScene
+            && !string.IsNullOrEmpty(from)
+            && from.StartsWith("Level")
+            && from != levelSelectScene;
+
+        if (levelSelectButton != null)
+        {
+            levelSelectButton.SetActive(fromLevel);
+        }
+
         ShowPanel(0);
         ready = true;
     }
@@ -70,6 +87,11 @@ public class SettingsMenu : MonoBehaviour
     // Shows one panel and hides the others. 0 = main menu.
     public void ShowPanel(int index)
     {
+        if (confirmPanel != null)
+        {
+            confirmPanel.SetActive(false);
+        }
+
         currentPanel = index;
         savedMusic = GameSettings.MusicVolume;
         savedSfx = GameSettings.SfxVolume;
@@ -85,7 +107,7 @@ public class SettingsMenu : MonoBehaviour
         }
     }
 
-    // music slider -> On Value Changed -> SettingsMenu.SetMusicVolume
+    // Music slider -> On Value Changed -> SettingsMenu.SetMusicVolume
     public void SetMusicVolume(float value)
     {
         if (!ready) return;
@@ -165,7 +187,7 @@ public class SettingsMenu : MonoBehaviour
         ShowPanel(0);
     }
 
-    // make sure nothing is lost if the screen closes or the game stops
+    //make sure nothing is lost if the screen closes or the game stops
     private void OnDestroy()
     {
         GameSettings.Save();
@@ -192,10 +214,52 @@ public class SettingsMenu : MonoBehaviour
         UpdateLabels();
     }
 
+    // "Level Select" button: asks "are you sure?" first, so it can't be hit by accident
+    public void AskLeaveLevel()
+    {
+        if (confirmPanel != null)
+        {
+            confirmPanel.SetActive(true);
+        }
+        else
+        {
+            ConfirmLeaveLevel();
+        }
+    }
+
+    // "No" on the question
+    public void CancelLeaveLevel()
+    {
+        if (confirmPanel != null)
+        {
+            confirmPanel.SetActive(false);
+        }
+    }
+
+    // "Yes" on the question: leave the level (its score is not kept) and go to Level Select
+    public void ConfirmLeaveLevel()
+    {
+        GameSettings.Save();
+        GameSettings.OpenedOverScene = false;
+        Time.timeScale = GameSettings.TimeScaleBefore > 0f ? GameSettings.TimeScaleBefore : 1f;
+
+        // Loading a normal scene closes both the level and Settings
+        SceneManager.LoadScene(levelSelectScene);
+    }
+
     // Exit button on the main Settings menu: back to the screen Settings was opened from
     public void ExitSettings()
     {
         GameSettings.Save();
+
+        // Settings was opened on top of a scene: just close it, so that scene carries on
+        if (GameSettings.OpenedOverScene)
+        {
+            GameSettings.OpenedOverScene = false;
+            Time.timeScale = GameSettings.TimeScaleBefore > 0f ? GameSettings.TimeScaleBefore : 1f;
+            SceneManager.UnloadSceneAsync(gameObject.scene);
+            return;
+        }
 
         string target = GameSettings.PreviousScene;
         if (string.IsNullOrEmpty(target) || target == SceneManager.GetActiveScene().name)

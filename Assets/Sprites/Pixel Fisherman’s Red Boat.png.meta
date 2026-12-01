@@ -1,0 +1,639 @@
+fileFormatVersion: 2
+guid: 7dd7e319690280d46b0d6c089bff69c0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6489566711327370101
+    second: "Pixel Fisherman\u2019s Red Boat_0"
+  - first:
+      213: -1292583716501089426
+    second: "Pixel Fisherman\u2019s Red Boat_1"
+  - first:
+      213: -1598940821685359382
+    second: "Pixel Fisherman\u2019s Red Boat_2"
+  - first:
+      213: -4053204017955234068
+    second: "Pixel Fisherman\u2019s Red Boat_3"
+  - first:
+      213: -20218358712794
+    second: "Pixel Fisherman\u2019s Red Boat_4"
+  - first:
+      213: 7660432491288931189
+    second: "Pixel Fisherman\u2019s Red Boat_5"
+  - first:
+      213: -9126581719430545599
+    second: "Pixel Fisherman\u2019s Red Boat_6"
+  - first:
+      213: 5883063595980795783
+    second: "Pixel Fisherman\u2019s Red Boat_7"
+  - first:
+      213: 6179581045150812262
+    second: "Pixel Fisherman\u2019s Red Boat_8"
+  - first:
+      213: 237959697160546896
+    second: "Pixel Fisherman\u2019s Red Boat_9"
+  - first:
+      213: -3166519529701998777
+    second: "Pixel Fisherman\u2019s Red Boat_10"
+  - first:
+      213: -4563711804944469830
+    second: "Pixel Fisherman\u2019s Red Boat_11"
+  - first:
+      213: 7551681425136564322
+    second: "Pixel Fisherman\u2019s Red Boat_12"
+  - first:
+      213: -9089762420748991911
+    second: "Pixel Fisherman\u2019s Red Boat_13"
+  - first:
+      213: 8488810998733016337
+    second: "Pixel Fisherman\u2019s Red Boat_14"
+  - first:
+      213: -4888906575232666778
+    second: "Pixel Fisherman\u2019s Red Boat_15"
+  - first:
+      213: 6738746714162399065
+    second: "Pixel Fisherman\u2019s Red Boat_16"
+  - first:
+      213: -1932785755384405946
+    second: "Pixel Fisherman\u2019s Red Boat_17"
+  - first:
+      213: -8560733358284291106
+    second: "Pixel Fisherman\u2019s Red Boat_18"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_0"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1602
+        height: 887
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b2ede6a829f0a50800000000000000
+      internalID: 6489566711327370101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_1"
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 803
+        width: 34
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e639f7f45f1df0ee0800000000000000
+      internalID: -1292583716501089426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_2"
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 821
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeca2925bcb6fc9e0800000000000000
+      internalID: -1598940821685359382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_3"
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 825
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cee9793ab6020c7c0800000000000000
+      internalID: -4053204017955234068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_4"
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 809
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62639eb8c9deffff0800000000000000
+      internalID: -20218358712794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_5"
+      rect:
+        serializedVersion: 2
+        x: 1597
+        y: 773
+        width: 89
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b232d93c25f4a60800000000000000
+      internalID: 7660432491288931189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_6"
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 805
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14fb4c7e74ed75180800000000000000
+      internalID: -9126581719430545599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_7"
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 789
+        width: 27
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78fa775bb27d4a150800000000000000
+      internalID: 5883063595980795783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_8"
+      rect:
+        serializedVersion: 2
+        x: 1693
+        y: 757
+        width: 42
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66883f0483842c550800000000000000
+      internalID: 6179581045150812262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_9"
+      rect:
+        serializedVersion: 2
+        x: 1572
+        y: 711
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05a2d1475176d4300800000000000000
+      internalID: 237959697160546896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_10"
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 457
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74f76c1c3434e04d0800000000000000
+      internalID: -3166519529701998777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_11"
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 451
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab037010b407aa0c0800000000000000
+      internalID: -4563711804944469830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_12"
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 144
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2683e22ee36fcc860800000000000000
+      internalID: 7551681425136564322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_13"
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 160
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 952cf8aec3daad180800000000000000
+      internalID: -9089762420748991911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_14"
+      rect:
+        serializedVersion: 2
+        x: 1538
+        y: 142
+        width: 205
+        height: 560
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11d09e0b0a05ec570800000000000000
+      internalID: 8488810998733016337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_15"
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 563
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6637f235f5d172cb0800000000000000
+      internalID: -4888906575232666778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_16"
+      rect:
+        serializedVersion: 2
+        x: 1570
+        y: 519
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9570bf0ee66d48d50800000000000000
+      internalID: 6738746714162399065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_17"
+      rect:
+        serializedVersion: 2
+        x: 1572
+        y: 529
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 640a067889d5d25e0800000000000000
+      internalID: -1932785755384405946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Pixel Fisherman\u2019s Red Boat_18"
+      rect:
+        serializedVersion: 2
+        x: 1578
+        y: 442
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed3c0aa0e5a223980800000000000000
+      internalID: -8560733358284291106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "Pixel Fisherman\u2019s Red Boat_0": 6489566711327370101
+      "Pixel Fisherman\u2019s Red Boat_1": -1292583716501089426
+      "Pixel Fisherman\u2019s Red Boat_10": -3166519529701998777
+      "Pixel Fisherman\u2019s Red Boat_11": -4563711804944469830
+      "Pixel Fisherman\u2019s Red Boat_12": 7551681425136564322
+      "Pixel Fisherman\u2019s Red Boat_13": -9089762420748991911
+      "Pixel Fisherman\u2019s Red Boat_14": 8488810998733016337
+      "Pixel Fisherman\u2019s Red Boat_15": -4888906575232666778
+      "Pixel Fisherman\u2019s Red Boat_16": 6738746714162399065
+      "Pixel Fisherman\u2019s Red Boat_17": -1932785755384405946
+      "Pixel Fisherman\u2019s Red Boat_18": -8560733358284291106
+      "Pixel Fisherman\u2019s Red Boat_2": -1598940821685359382
+      "Pixel Fisherman\u2019s Red Boat_3": -4053204017955234068
+      "Pixel Fisherman\u2019s Red Boat_4": -20218358712794
+      "Pixel Fisherman\u2019s Red Boat_5": 7660432491288931189
+      "Pixel Fisherman\u2019s Red Boat_6": -9126581719430545599
+      "Pixel Fisherman\u2019s Red Boat_7": 5883063595980795783
+      "Pixel Fisherman\u2019s Red Boat_8": 6179581045150812262
+      "Pixel Fisherman\u2019s Red Boat_9": 237959697160546896
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
