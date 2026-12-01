@@ -1,6 +1,6 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
-// Plays background music that keeps going when scenes change
 public class MusicPlayer : MonoBehaviour
 {
     public AudioClip musicClip;
@@ -8,7 +8,11 @@ public class MusicPlayer : MonoBehaviour
     [Range(0f, 1f)]
     public float fullVolume = 1f;
 
+    [Tooltip("Scene names where this music should pause")]
+    public string[] quietScenes = new string[] { "Level1", "Level2", "Level3" };
+
     private static MusicPlayer instance;
+    private AudioSource source;
 
     private void Awake()
     {
@@ -21,7 +25,7 @@ public class MusicPlayer : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(gameObject);
 
-        AudioSource source = GetComponent<AudioSource>();
+        source = GetComponent<AudioSource>();
         if (source == null)
         {
             source = gameObject.AddComponent<AudioSource>();
@@ -33,13 +37,67 @@ public class MusicPlayer : MonoBehaviour
         source.spatialBlend = 0f;
         source.volume = fullVolume;
 
+        SceneManager.sceneLoaded += OnSceneLoaded;
+
         if (musicClip != null)
         {
-            source.Play();
+            if (!IsQuiet(SceneManager.GetActiveScene().name))
+            {
+                source.Play();
+            }
         }
         else
         {
             Debug.LogWarning("MusicPlayer: no Music Clip assigned.");
         }
+    }
+
+    private void OnDestroy()
+    {
+        if (instance == this)
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            instance = null;
+        }
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (source == null || musicClip == null)
+        {
+            return;
+        }
+
+        if (IsQuiet(scene.name))
+        {
+            source.Pause();
+        }
+        else if (!source.isPlaying)
+        {
+            source.UnPause();
+
+            if (!source.isPlaying)
+            {
+                source.Play();
+            }
+        }
+    }
+
+    private bool IsQuiet(string sceneName)
+    {
+        if (quietScenes == null)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < quietScenes.Length; i++)
+        {
+            if (quietScenes[i] == sceneName)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
