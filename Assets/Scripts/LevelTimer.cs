@@ -81,6 +81,11 @@ public class LevelTimer : MonoBehaviour
 
         if (won)
         {
+            TreatmentFund.RecordWin(
+                levelNumber,
+                scoreManager.currentScore
+            );
+
             Debug.Log("LEVEL COMPLETE! Target score reached.");
             SceneManager.LoadScene("WinnerScreen");
         }
